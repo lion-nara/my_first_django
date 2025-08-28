@@ -73,8 +73,11 @@ def photo_detail(request, pk):
         'user_liked': user_liked,
         'like_count': photo.likes.count(),
     }
-    return render(request, 'photo_gallery/photo_detail.html', context)
-
+    return render(request, 'photo_gallery/photo_detail.html', {
+        'photo': photo,
+        'prev_photo': prev_photo,
+        'next_photo': next_photo,
+    })
 
 @login_required
 def photo_create(request):
@@ -95,9 +98,6 @@ def photo_create(request):
         'title': '사진 업로드'
     })
 
-def photo_upload(request):
-    # 업로드 URL을 생성 뷰로 재사용
-    return photo_create(request)
 
 @login_required
 def photo_update(request, pk):
@@ -178,6 +178,3 @@ def my_photos(request):
         'title': '내 사진',
     }
     return render(request, 'photo_gallery/photo_list.html', context)
-
-
-# Create your views here.

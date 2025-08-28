@@ -33,6 +33,9 @@
               <li class="nav-item">
                 <a class="nav-link" href="{% url 'polls:memo_create' %}">Memo생성</a>
               </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'photo_gallery:photo_list' %}">갤러리</a>
+              </li>
               {% if user.is_authenticated %}
               <li class="nav-item">
                 <a class="nav-link" href="{% url 'accounts:logout' %}">로그아웃</a>

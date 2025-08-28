@@ -5,8 +5,8 @@ from . import views
 app_name = 'photo_gallery'
 
 urlpatterns = [
-    path('', views.photo_list, name='list'),
-    path('upload/', views.photo_upload, name='upload'),
+    path('', views.photo_list, name='photo_list'),
+    path('upload/', views.photo_create, name='upload'),   # (photo_upload 대신 photo_create 쓴다면 이렇게)
     path('create/', views.photo_create, name='photo_create'),
     path('<int:pk>/', views.photo_detail, name='photo_detail'),
     path('<int:pk>/edit/', views.photo_update, name='photo_update'),
