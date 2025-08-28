@@ -14,12 +14,21 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+# project/urls.py
 from django.contrib import admin
 from django.urls import path, include
+from django.conf import settings
+from django.conf.urls.static import static
+from django.views.generic import RedirectView 
 
 urlpatterns = [
+    path('', RedirectView.as_view(pattern_name='photo_gallery:list', permanent=False)),  # 👈 루트 리다이렉트
     path('admin/', admin.site.urls),
-    path('', include('polls.urls')),
-    path('accounts/',include('accounts.urls'))
+    path('accounts/', include('accounts.urls')),
+    path('polls/', include('polls.urls')),
+    path('photo/', include(('photo_gallery.urls', 'photo_gallery'), namespace='photo_gallery')),  # ✅
 ]
 # 우리들의서버주소/polls
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
